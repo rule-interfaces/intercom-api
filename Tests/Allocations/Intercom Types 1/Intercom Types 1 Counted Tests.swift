@@ -14,8 +14,7 @@
                 write: { _ throws(JSON.Error) in JSON.null }
             )
             let bytes = "true".utf8.map(Byte.init(bitPattern:))
-            // The stream is read into a JSON value before the choice is made.
-            Self.record("Intercom.Alternatives.parse(_:)", expected: 1) {
+            Self.record("Intercom.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) {
                     Benchmark.consume(try coder.parse(bytes.span))
                 } catch {}

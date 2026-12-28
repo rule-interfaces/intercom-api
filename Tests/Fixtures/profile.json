@@ -1,0 +1,2287 @@
+{
+  "namespace": "Intercom",
+  "omitted": [
+    "Intercom-Version"
+  ],
+  "operations": {
+    "PUT /admins/{admin_id}/away": "update",
+    "PUT /office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions/{id}": "update",
+    "PUT /office_hours_schedules/{office_hours_schedule_id}": "update",
+    "PUT /ai/api_template_sources/{id}": "update",
+    "PUT /ai/content_import_sources/{source_id}": "update",
+    "PUT /ai/external_pages/{external_page_id}": "update",
+    "PUT /articles/{article_id}": "update",
+    "PUT /audiences/{id}": "update",
+    "PUT /help_center/collections/{collection_id}": "update",
+    "PUT /internal_articles/{internal_article_id}": "update",
+    "PUT /folders/{id}": "update",
+    "PUT /ip_allowlist": "update",
+    "PUT /companies/{company_id}": "update",
+    "PUT /companies/bulk": "update",
+    "PUT /contacts/{contact_id}": "update",
+    "PUT /contacts/bulk": "update",
+    "PUT /content_snippets/{content_snippet_id}": "update",
+    "PUT /dynamic_contents/{id}": "update",
+    "PUT /conversations/{conversation_id}": "update",
+    "PUT /conversations/attributes/{id}": "update",
+    "PUT /conversations/attributes/{id}/options/{option_id}": "update",
+    "PUT /data_attributes/{data_attribute_id}": "update",
+    "PUT /news/news_items/{news_item_id}": "update",
+    "PUT /tags/{tag_id}": "update",
+    "PUT /ticket_types/{ticket_type_id}/attributes/{attribute_id}": "update",
+    "PUT /ticket_types/{ticket_type_id}": "update",
+    "PUT /tickets/{ticket_id}": "update",
+    "PUT /visitors": "update",
+    "GET /contacts/{contact_id}/merge_histories": "list",
+    "POST /export/cancel/{job_identifier}": "create",
+    "POST /custom_object_instances/{custom_object_type_identifier}": "create",
+    "POST /conversations/{conversation_id}/parts": "manage"
+  },
+  "steps": {
+    "/admins/{admin_id}": "admin",
+    "/ai/api_template_sources/{id}": "apiTemplateSource",
+    "/ai/content_import_sources/{source_id}": "contentImportSource",
+    "/ai/external_pages/{external_page_id}": "externalPage",
+    "/ai/external_pages/{external_page_id}/tags/{id}": "tag",
+    "/articles/{article_id}/tags/{id}": "tag",
+    "/content_snippets/{content_snippet_id}/tags/{id}": "tag",
+    "/internal_articles/{internal_article_id}/tags/{id}": "tag",
+    "/articles/{article_id}": "article",
+    "/articles/{article_id}/versions/{id}": "version",
+    "/audiences/{id}": "audience",
+    "/auth_tokens/{id}": "authToken",
+    "/brands/{id}": "brand",
+    "/calls/{call_id}": "call",
+    "/companies/bulk/{id}": "bulk",
+    "/contacts/bulk/{id}": "bulk",
+    "/contacts/{contact_id}": "contact",
+    "/contacts/{contact_id}/banners/{view_id}": "banner",
+    "/content_snippets/{content_snippet_id}": "contentSnippet",
+    "/conversations/{conversation_id}": "conversation",
+    "/conversations/attributes/{id}": "attribute",
+    "/conversations/attributes/{id}/options/{option_id}": "option",
+    "/custom_object_instances/{custom_object_type_identifier}": "customObjects",
+    "/data_attributes/{data_attribute_id}": "dataAttribute",
+    "/data_connectors/{data_connector_id}": "dataConnector",
+    "/data_connectors/{data_connector_id}/execution_results/{id}": "executionResult",
+    "/dynamic_contents/{id}": "dynamicContent",
+    "/emails/{id}": "email",
+    "/download/content/data/{job_identifier}": "data",
+    "/export/content/data/{job_identifier}": "data",
+    "/download/reporting_data/{job_identifier}": "reportingData",
+    "/export/workflows/{id}": "workflow",
+    "/folders/{id}": "folder",
+    "/macros/{id}": "macro",
+    "/roles/{id}": "role",
+    "/sla_rules/{id}": "slaRule",
+    "/subscription_types/{id}": "subscriptionType",
+    "/help_center/help_centers/{help_center_id}/redirects/{id}": "redirect",
+    "/office_hours_schedules/{office_hours_schedule_id}": "officeHoursSchedule",
+    "/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions/{id}": "officeHoursException",
+    "/tickets/{ticket_id}/linked_conversations/{id}": "linkedConversation",
+    "/jobs/status/{job_id}": "job"
+  },
+  "corrections": {
+    "paths": {
+      "/custom_object_instances/{custom_object_type_identifier}": {
+        "delete": {
+          "parameters": [
+            {
+              "name": "external_id",
+              "in": "query",
+              "style": "form",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "description": "The unique identifier for the instance in the external system it originated from."
+              }
+            },
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ]
+        },
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/custom_object_instances_paginated_list"
+                      },
+                      {
+                        "$ref": "#/components/schemas/custom_object_instance_not_found"
+                      },
+                      {
+                        "$ref": "#/components/schemas/custom_object_instance"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/download/content/data/{job_identifier}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/articles/{article_id}/draft": {
+        "get": {
+          "summary": "Retrieve an article draft",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "article_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the article which is given by Intercom.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "tags": [
+            "Articles"
+          ],
+          "operationId": "retrieveArticleDraft",
+          "description": "Fetch the staged draft of a published article by making a GET request to\n`https://api.intercom.io/articles/<id>/draft`. The response is the article\nrendered with its draft content, leaving the live article untouched.\n\nA draft exists only when a published article has unpublished changes staged\non top of it. Returns `404` with an empty response body when the article\nhas no staged draft. An article ID that doesn't exist returns a `404` with\nthe standard error body.\n\nRequires the `read_articles_scope` or `create_update_articles` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Article draft found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/article"
+                  }
+                }
+              }
+            },
+            "404": {
+              "$ref": "#/components/responses/ObjectNotFound"
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            }
+          }
+        },
+        "put": {
+          "summary": "Stage an article draft",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "article_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the article which is given by Intercom.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "tags": [
+            "Articles"
+          ],
+          "operationId": "stageArticleDraft",
+          "description": "Stage changes to a published article as a draft by making a PUT request to\n`https://api.intercom.io/articles/<id>/draft`. The live article remains\nunchanged until the draft is published.\n\nThe article must already be published; staging a draft on an article that\nhas never been published returns `422`. That `422` has the short body\n`{ \"errors\": [{ \"message\": \"...\", \"status\": 422 }] }`, with no `type`,\n`request_id` or `code`. Other `422` errors use the standard error format.\n\nOnly text content is staged: `title`, `description`, `body` or\n`body_markdown`, and `author_id`, including per-locale values in\n`translated_content`. Any other field in the request body, such as `state`,\n`parent_id`, `folder_id`, `audience_ids`, the AI availability fields or the\nscheduling fields, is still validated but not applied, so the live article is left untouched. The\nscheduling, state and placement notes on the request schema's other fields\ndo not apply to this endpoint, because those fields are not applied.\n\nRequires the `read_write_articles_scope` or `create_update_articles` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Draft staged",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/article"
+                  }
+                }
+              }
+            },
+            "404": {
+              "$ref": "#/components/responses/ObjectNotFound"
+            },
+            "422": {
+              "description": "Article is not published, or a requested locale is not published",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/update_article_request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/articles/{id}/draft": null,
+      "/articles/{article_id}/draft/publish": {
+        "post": {
+          "summary": "Publish an article draft",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "article_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the article which is given by Intercom.",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "tags": [
+            "Articles"
+          ],
+          "operationId": "publishArticleDraft",
+          "description": "Publish a staged draft by making a POST request to\n`https://api.intercom.io/articles/<id>/draft/publish`, promoting the draft\ncontent to live.\n\nOn a single-language workspace no body is required. On a multilingual\nworkspace you must list which locales to publish via the `locales` array;\nomitting it returns `422`. Returns `422` when there is no staged draft to\npublish, or when a requested locale has no pending changes.\n\nThe `422` for no staged draft has the short body\n`{ \"errors\": [{ \"message\": \"...\", \"status\": 422 }] }`, with no `type`,\n`request_id` or `code`. The other `422` errors use the standard error format.\n\nRequires the `read_write_articles_scope` or `create_update_articles` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Draft published",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/article"
+                  }
+                }
+              }
+            },
+            "404": {
+              "$ref": "#/components/responses/ObjectNotFound"
+            },
+            "422": {
+              "description": "No draft to publish, locales not specified on a multilingual workspace, or a requested locale has no pending changes",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            }
+          },
+          "requestBody": {
+            "required": false,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publish_article_draft_request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/articles/{id}/draft/publish": null,
+      "/contacts/{contact_id}/banners": {
+        "get": {
+          "summary": "List banners for a contact",
+          "parameters": [
+            {
+              "name": "contact_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier of a contact.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ],
+          "tags": [
+            "Banners",
+            "Contacts"
+          ],
+          "operationId": "listContactBanners",
+          "description": "Returns the banners a contact currently matches, so you can display them on\nsurfaces outside the Messenger (native mobile apps, kiosks, embedded tools).\n\nEach banner in the response includes a `view_id`. Use it to record a dismissal\nwith the dismiss endpoint. A returned banner is treated as shown: requesting\nthis endpoint records an impression for each banner returned, so call it at the\npoint you are about to display the banners, not speculatively.\n\nRequires the `read_write_users` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/banner_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "description": "Contact not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/contacts/{id}/banners": null,
+      "/contacts/{contact_id}/banners/{view_id}/dismiss": {
+        "post": {
+          "summary": "Dismiss a banner for a contact",
+          "parameters": [
+            {
+              "name": "contact_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier of a contact.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "view_id",
+              "in": "path",
+              "required": true,
+              "description": "The `view_id` of the banner to dismiss, as returned by the list banners endpoint.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ],
+          "tags": [
+            "Banners",
+            "Contacts"
+          ],
+          "operationId": "dismissContactBanner",
+          "description": "Records that a contact has dismissed a banner. Dismissals are shared across\nsurfaces, so a banner dismissed through this endpoint will also stop appearing\nin the web Messenger for that contact, and vice versa.\n\nThe request is idempotent: dismissing an already-dismissed banner succeeds and\nreturns the same response.\n\nRequires the `read_write_users` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/banner_dismiss"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "description": "Banner view or contact not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/contacts/{id}/banners/{view_id}/dismiss": null,
+      "/contacts/{contact_id}/merge_histories": {
+        "get": {
+          "summary": "Get contact merge history",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "contact_id",
+              "in": "path",
+              "description": "The id of the contact to fetch merge history for.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "cursor",
+              "in": "query",
+              "description": "A cursor for pagination. Pass the `next_cursor` value from a previous response to fetch the next page.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "per_page",
+              "in": "query",
+              "description": "The number of results to return per page (default 50, max 150). A value outside 1\u2013150 returns a `422` error.",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "default": 50,
+                "minimum": 1,
+                "maximum": 150
+              }
+            },
+            {
+              "name": "order",
+              "in": "query",
+              "description": "The order to return results in. Defaults to descending. Any other value returns a `422` error.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            }
+          ],
+          "tags": [
+            "Contacts"
+          ],
+          "operationId": "ListContactMergeHistory",
+          "description": "Retrieve the paginated list of contacts that have been merged into a given contact.\n\nOnly available for contacts with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.\n\nRequires the `read_users_companies` or `read_write_users` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/merge_history_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Contact not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Invalid parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/contacts/{id}/merge_histories": null,
+      "/conversations/{conversation_id}/handling_events": {
+        "get": {
+          "summary": "List handling events",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "conversation_id",
+              "in": "path",
+              "required": true,
+              "description": "The identifier for the conversation as given by Intercom.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Conversations"
+          ],
+          "operationId": "listHandlingEvents",
+          "description": "List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a conversation.\n\nRequires the `read_conversations` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/handling_event_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Conversation not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/conversations/{id}/handling_events": null,
+      "/conversations/{conversation_id}/team_handling_segments": {
+        "get": {
+          "summary": "List team handling segments",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "conversation_id",
+              "in": "path",
+              "required": true,
+              "description": "The identifier for the conversation as given by Intercom.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Conversations"
+          ],
+          "operationId": "listTeamHandlingSegments",
+          "description": "Shows the time teammates spent actively working on a conversation, and which team the conversation was assigned to while they did. Each period covers a single team assignment, and never continues across a team change. `team` is `null` for time when no team was assigned. The response doesn't say which teammate did the work.\n\nMoving a conversation to another team usually unassigns the teammate as well. Their period then ends with an `end_reason` of `assignment`, and the next period starts, with a `start_reason` of `null`, when a teammate picks the conversation up again. You'll only see `team_change` when the team changes and the same teammate keeps working without a break, for example when round robin assigns the conversation back to the teammate who already had it.\n\nPeriods with no team assigned are returned with `team` set to `null`. `ended_at` is `null` while a period is still open.\n\nRequires the `read_conversations` OAuth scope, and the caller must be able to access the conversation.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/team_handling_segment_list"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Requested resource is not available in current API version",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "The teammate cannot access the conversation",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Conversation not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/conversations/{id}/team_handling_segments": null,
+      "/conversations/{conversation_id}/hitl_events": {
+        "get": {
+          "summary": "List HITL events",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "conversation_id",
+              "in": "path",
+              "required": true,
+              "description": "The identifier for the conversation as given by Intercom.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Conversations"
+          ],
+          "operationId": "listHitlEvents",
+          "description": "List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or takes over. Each consultation is returned as a series of events, oldest first, across every consultation on the conversation.\n\nRequires the `read_conversations` OAuth scope, and the caller must be able to access the conversation.\n\nEvents are only recorded once a consultation has ended, so a consultation still awaiting a teammate does not appear.\n\nWhich fields appear in `data` depends on `event_type`:\n\n| `event_type` | `data` fields |\n|---|---|\n| `fin_consultation_started` | `channel`, `rule_threshold_percent`, `confidence_percent`, `sharp_ask`, `ask_rationale`, `issue_summary`, `customer_question` |\n| `fin_draft_proposed` | `draft` |\n| `fin_teammate_input_received` | `round_index`, `teammate_input`, `reviewer_admin_id`, `regeneration_outcome` |\n| `fin_draft_revised` | `round_index`, `revised_draft`, `regeneration_outcome` |\n| `fin_consultation_finished` | `outcome`, `approved_draft_type`, `final_draft`, `sent_text`, `reviewer_admin_id`, `duration_seconds`, `rounds_count`, `payload_truncated` |\n\nA consultation always produces a `fin_consultation_started` and a `fin_consultation_finished` event. `fin_draft_proposed` appears when Fin proposed a draft. `fin_teammate_input_received` appears once per round of teammate feedback, and `fin_draft_revised` once per round where Fin produced a revised draft in response.\n\nNotes on interpreting the response:\n\n- `hitl_cycle_id` identifies the consultation, so it is the same on every event of one consultation. It is not unique per event. A conversation can hold several consultations \u2014 a consultation that replaces an outstanding one finishes with an `outcome` of `superseded`.\n- `conversation_part_id` links an event to a conversation part where one exists. It is `null` in ordinary cases: teammate feedback given through the inbox creates no conversation part, a revised draft has no part of its own, and a consultation that escalated or was superseded sent no reply.\n- `created_at` on `fin_draft_proposed` is approximate. It reports when the consultation started, which is when the draft was proposed.\n- `rule_id`, `rule_name` and `rule_threshold_percent` are recorded when the consultation begins and are not updated afterwards, so a rule that has since been renamed or retuned will not match its current settings. They are `null` for consultations not triggered by a rule.\n- `reviewer_admin_id` identifies the teammate involved in that event: on `fin_teammate_input_received` the teammate who gave the feedback, and on `fin_consultation_finished` the teammate who approved the draft or took over. On a consultation with several rounds these can be different teammates.\n- `rounds_count` counts every round of teammate feedback the consultation had. Only the ten most recent rounds are retained, so a heavily steered consultation returns fewer `fin_teammate_input_received` events than `rounds_count`.\n- Redacting a conversation removes this data. Depending on how it was redacted, the conversation either returns no events or returns events whose text fields are all `null`.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/hitl_event_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Conversation not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/conversations/{id}/hitl_events": null,
+      "/conversations/{conversation_id}/side_conversations": {
+        "get": {
+          "summary": "List side conversations",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "conversation_id",
+              "in": "path",
+              "required": true,
+              "description": "The identifier for the conversation as given by Intercom.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "required": false,
+              "description": "The page number of results to return (starting from 1).",
+              "schema": {
+                "type": "integer",
+                "default": 1
+              }
+            },
+            {
+              "name": "per_page",
+              "in": "query",
+              "required": false,
+              "description": "The number of side conversations to return per page (max 50).",
+              "schema": {
+                "type": "integer",
+                "default": 25,
+                "maximum": 50
+              }
+            }
+          ],
+          "tags": [
+            "Conversations"
+          ],
+          "operationId": "listSideConversations",
+          "description": "List side conversations for a given conversation. Side conversations are internal threads created by teammates from within a conversation.\n\nEach side conversation includes its conversation parts (messages). Results are paginated.\n\nRequires the `read_conversations` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/side_conversation_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Conversation not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/conversations/{id}/side_conversations": null,
+      "/conversations/{conversation_id}/merge": {
+        "post": {
+          "summary": "Merge a conversation",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "conversation_id",
+              "in": "path",
+              "required": true,
+              "description": "The identifier for the secondary (source) conversation to merge away.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Conversations"
+          ],
+          "operationId": "mergeConversation",
+          "description": "Merge a secondary (source) conversation into a primary (target) conversation.\nThe secondary conversation is closed and linked to the primary, which\nbecomes the surviving thread. Returns the primary conversation on success.\n\nRequires `write_conversations` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Conversation merged",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/conversation"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Merge failed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/merge_conversations_request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/conversations/{id}/merge": null,
+      "/content_snippets/{content_snippet_id}": {
+        "get": {
+          "summary": "Retrieve a content snippet",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "content_snippet_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the content snippet.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Content Snippets"
+          ],
+          "operationId": "getContentSnippet",
+          "description": "You can fetch a single content snippet by its id.\n\nRequires the `read_content_snippets` or `read_write_content_snippets` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "Successful response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/content_snippet"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Content snippet not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Update a content snippet",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "content_snippet_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the content snippet.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Content Snippets"
+          ],
+          "operationId": "updateContentSnippet",
+          "description": "You can update an existing content snippet.\n\nRequires the `read_write_content_snippets` OAuth scope.\n",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/content_snippet_update_request"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Content snippet updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/content_snippet"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid availability flag or audience_ids",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Content snippet or audience ID not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation error, body_markdown sent with json_blocks, or the snippet is in a release running a live experiment",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a content snippet",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "content_snippet_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the content snippet.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Content Snippets"
+          ],
+          "operationId": "deleteContentSnippet",
+          "description": "You can delete a single content snippet by its id.\n\nRequires the `read_write_content_snippets` OAuth scope.\n",
+          "responses": {
+            "204": {
+              "description": "Content snippet deleted"
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Content snippet not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Content snippet has procedure dependencies, or is in a release running a live experiment",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/content_snippets/{id}": null,
+      "/data_connectors/{data_connector_id}": {
+        "get": {
+          "summary": "Retrieve a data connector",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "description": "The unique identifier of the data connector.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "state_version",
+              "in": "query",
+              "required": false,
+              "description": "Which version of the data connector to return. Defaults to live.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "live"
+                ],
+                "default": "live"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "RetrieveDataConnector",
+          "description": "You can retrieve the full detail of a single data connector by its ID.\n\nThe response includes configuration, data inputs, response fields, and object mappings.\n\nOAuth tokens must have the `read_workflow_connector_execution_result` or `read_write_data_connectors` scope.\n",
+          "responses": {
+            "200": {
+              "description": "Data connector found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/data_connector_detail"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid state_version parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete a data connector",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier of the data connector",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "deleteDataConnector",
+          "description": "Delete an existing data connector. The connector must be in `draft` state and must not be in use by any workflows or AI agents.\n\nOAuth tokens must have the `read_write_data_connectors` scope.\n",
+          "responses": {
+            "200": {
+              "description": "Data connector deleted",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/deleted_data_connector_object"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "Conflict",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "summary": "Update a data connector",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier of the data connector.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "updateDataConnector",
+          "description": "Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state.\n\nOAuth tokens must have the `read_write_data_connectors` scope.\n\nTurning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected.\n",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/update_data_connector_request"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Data connector updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/data_connector_detail"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "Conflict",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Invalid parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/data_connectors/{id}": null,
+      "/data_connectors/{data_connector_id}/versions": {
+        "get": {
+          "summary": "List versions of a data connector",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the data connector.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "per_page",
+              "in": "query",
+              "required": false,
+              "description": "The number of results per page (1-50, default 20). Values outside this range are clamped, so values below 1 are treated as 1. A non-integer value falls back to the default of 20.",
+              "schema": {
+                "type": "integer",
+                "default": 20,
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            {
+              "name": "starting_after",
+              "in": "query",
+              "required": false,
+              "description": "Cursor for pagination. Use the value from `pages.next.starting_after` in a previous response.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "listDataConnectorVersions",
+          "description": "Retrieve the version history of a data connector, newest first. Each entry is a point-in-time snapshot of the connector's configuration, with the status it has today and an optional note.\n\nResults are paginated. `pages.next` is omitted on the last page. A data connector that has never been published returns an empty `data` list.\n\nRequires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/data_connector_version_list"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/data_connectors/{id}/versions": null,
+      "/data_connectors/{data_connector_id}/versions/{version_id}": {
+        "get": {
+          "summary": "Retrieve a version of a data connector",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the data connector.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "version_id",
+              "in": "path",
+              "required": true,
+              "description": "The `entity_version_id` of the version, as returned by [List versions of a data connector](/docs/references/rest-api/api.intercom.io/data-connectors/listdataconnectorversions).",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "retrieveDataConnectorVersion",
+          "description": "Retrieve a single version of a data connector, including the connector configuration as it was at that version.\n\nRequires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/data_connector_version"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector or version not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "summary": "Update the note on a data connector version",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "data_connector_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the data connector.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "version_id",
+              "in": "path",
+              "required": true,
+              "description": "The `entity_version_id` of the version, as returned by [List versions of a data connector](/docs/references/rest-api/api.intercom.io/data-connectors/listdataconnectorversions).",
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "tags": [
+            "Data Connectors"
+          ],
+          "operationId": "updateDataConnectorVersion",
+          "description": "Update the note on a data connector version. The note is the only field that can be changed. This does not publish the version or roll the connector back to it.\n\nSend an empty string to clear the note.\n\nRequires the `read_write_data_connector_versions` OAuth scope.\n",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/update_data_connector_version_request"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Version updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/data_connector_version"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid parameter",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Data connector or version not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/data_connectors/{id}/versions/{version_id}": null,
+      "/calls/{call_id}/transcript": {
+        "get": {
+          "summary": "Get call transcript by call id",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "call_id",
+              "in": "path",
+              "required": true,
+              "description": "The id of the call",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Calls"
+          ],
+          "operationId": "showCallTranscript",
+          "description": "Returns the transcript for the specified call as a JSON array of turns. Each turn carries a `speaker_name` when the speaker could be resolved. Clients should fall back to `speaker_label` when `speaker_name` is absent.\n\nRequires the `read_conversations` OAuth scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/call_transcript_turn"
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/calls/{id}/transcript": null,
+      "/ai/external_pages/{external_page_id}": {
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "description": "The unique identifier for the external page which is given by Intercom.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "delete": {
+          "summary": "Delete an external page",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ],
+          "tags": [
+            "AI Content"
+          ],
+          "operationId": "deleteExternalPage",
+          "description": "Sending a DELETE request for an external page will remove it from the content library UI and from being used for AI answers.\n\nOAuth tokens must have the `read_write_ai_content` scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/external_page"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "External page not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "summary": "Retrieve an external page",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ],
+          "tags": [
+            "AI Content"
+          ],
+          "operationId": "getExternalPage",
+          "description": "You can retrieve an external page.\n\nOAuth tokens must have the `read_write_ai_content` scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/external_page"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "External page not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Update an external page",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            }
+          ],
+          "tags": [
+            "AI Content"
+          ],
+          "operationId": "updateExternalPage",
+          "description": "You can update an existing external page (if it was created via the API).\n\nOAuth tokens must have the `read_write_ai_content` scope.\n",
+          "responses": {
+            "200": {
+              "description": "successful",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/external_page"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "External page, content import source or audience not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/update_external_page_request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/ai/external_pages/{page_id}": null,
+      "/office_hours_schedules/{office_hours_schedule_id}": {
+        "get": {
+          "summary": "Retrieve an office hours schedule",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "office_hours_schedule_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the office hours schedule.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Office Hours"
+          ],
+          "operationId": "getOfficeHoursSchedule",
+          "description": "You can fetch the details of a single office hours schedule.",
+          "responses": {
+            "200": {
+              "description": "Office hours schedule found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/office_hours_schedule"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "description": "Office hours schedule not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Update an office hours schedule",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "office_hours_schedule_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the office hours schedule.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Office Hours"
+          ],
+          "operationId": "updateOfficeHoursSchedule",
+          "description": "You can update an existing office hours schedule.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/update_office_hours_schedule_request"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Office hours schedule updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/office_hours_schedule"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "description": "Office hours schedule not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete an office hours schedule",
+          "parameters": [
+            {
+              "name": "Intercom-Version",
+              "in": "header",
+              "schema": {
+                "$ref": "#/components/schemas/intercom_version"
+              }
+            },
+            {
+              "name": "office_hours_schedule_id",
+              "in": "path",
+              "required": true,
+              "description": "The unique identifier for the office hours schedule.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "tags": [
+            "Office Hours"
+          ],
+          "operationId": "deleteOfficeHoursSchedule",
+          "description": "You can delete a single office hours schedule. The workspace's default schedule can't be deleted.\n",
+          "responses": {
+            "200": {
+              "description": "Office hours schedule deleted",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "object": {
+                        "type": "string"
+                      },
+                      "deleted": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "$ref": "#/components/responses/Unauthorized"
+            },
+            "404": {
+              "description": "Office hours schedule not found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/office_hours_schedules/{id}": null,
+      "/tags": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/create_or_update_tag_request"
+                    },
+                    {
+                      "$ref": "#/components/schemas/untag_company_request"
+                    },
+                    {
+                      "$ref": "#/components/schemas/tag_company_request"
+                    },
+                    {
+                      "$ref": "#/components/schemas/tag_multiple_users_request"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "/custom_object_instances/{custom_object_type_identifier}/{custom_object_instance_id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/custom_object_instance_not_found"
+                      },
+                      {
+                        "$ref": "#/components/schemas/custom_object_instance"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "company": {
+          "required": [
+            "id"
+          ]
+        },
+        "company_list": {
+          "required": [
+            "data"
+          ]
+        },
+        "company_user_list": {
+          "required": [
+            "users"
+          ]
+        },
+        "tag_list": {
+          "required": [
+            "data"
+          ]
+        },
+        "tag_basic": {
+          "required": [
+            "id"
+          ]
+        },
+        "data_event_list": {
+          "required": [
+            "events",
+            "pages"
+          ]
+        },
+        "data_event_summary": {
+          "required": [
+            "events"
+          ]
+        },
+        "custom_object_instances_paginated_list": {
+          "required": [
+            "data"
+          ]
+        },
+        "custom_object_instance": {
+          "required": [
+            "id"
+          ]
+        },
+        "news_item": {
+          "required": [
+            "title"
+          ]
+        },
+        "newsfeed": {
+          "required": [
+            "name"
+          ]
+        },
+        "merge_preview_allowed": {
+          "required": [
+            "allowed",
+            "summary"
+          ]
+        },
+        "merge_preview_blocked": {
+          "required": [
+            "allowed",
+            "reasons"
+          ]
+        },
+        "single_filter_search_request": {
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ]
+        },
+        "multiple_filter_search_request": {
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "description": "Add a single filter field.",
+                  "title": "single filter search request",
+                  "items": {
+                    "$ref": "#/components/schemas/single_filter_search_request"
+                  }
+                },
+                {
+                  "type": "array",
+                  "description": "Add mutiple filters.",
+                  "title": "multiple filter search request",
+                  "items": {
+                    "$ref": "#/components/schemas/multiple_filter_search_request"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "conversation_attribute_updated_by_workflow": {
+          "required": [
+            "workflow",
+            "attribute"
+          ]
+        },
+        "conversation_attribute_updated_by_admin": {
+          "required": [
+            "attribute"
+          ]
+        },
+        "conversation_attribute_updated_by_user": {
+          "required": [
+            "attribute"
+          ]
+        },
+        "custom_action_started": {
+          "required": [
+            "action"
+          ]
+        },
+        "custom_action_finished": {
+          "required": [
+            "action"
+          ]
+        },
+        "operator_workflow_event": {
+          "required": [
+            "workflow",
+            "event"
+          ]
+        },
+        "call_summary": {
+          "required": [
+            "call_id"
+          ]
+        },
+        "ai_agent_event_otp_email_verification_failed": {
+          "required": [
+            "event"
+          ]
+        },
+        "standalone_platform_handoff": {
+          "required": [
+            "handoff"
+          ]
+        }
+      }
+    }
+  }
+}

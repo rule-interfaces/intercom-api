@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import Intercom_Types_1
 
 extension Intercom {
-    @frozen public struct Version: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Version: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

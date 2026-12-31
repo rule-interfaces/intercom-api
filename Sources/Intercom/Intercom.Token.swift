@@ -1,7 +1,7 @@
 public import Intercom_Types_1
 
 extension Intercom {
-    @frozen public struct Token: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Token: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

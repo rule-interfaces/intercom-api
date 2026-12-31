@@ -1,12 +1,10 @@
 # Notice
 
 `openapi.yaml` in this folder is Intercom's description of its REST API, version 2.19, copied from
-https://github.com/intercom/Intercom-OpenAPI at commit `5b910908fe227659f32c6c986b3944c04043e3a8` (committed
-23 December 2026), where it is `descriptions/2.19/api.intercom.io.yaml`. It was copied on 28 December 2026; 2.19 was
-then the newest numbered version there. It is licensed under the MIT License, the text of which is in `LICENSE`,
-unchanged from `LICENSE.md` of that commit.
+https://github.com/intercom/Intercom-OpenAPI, where it is `descriptions/2.19/api.intercom.io.yaml` on `main`. It is
+licensed under the MIT License, the text of which is in `LICENSE`, unchanged from `LICENSE.md` there.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us. It follows version 2.19: a newer numbered version of the description is not taken up by itself.
 
 ## Corrections
 

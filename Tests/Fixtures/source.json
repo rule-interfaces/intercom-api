@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.19/api.intercom.io.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/LICENSE.md",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

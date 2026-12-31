@@ -2622,6 +2622,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/openapi.yaml` is Intercom's own description, 291 operations, copied unchanged from [intercom/Intercom-OpenAPI](https://github.com/intercom/Intercom-OpenAPI/blob/5b910908fe227659f32c6c986b3944c04043e3a8/descriptions/2.19/api.intercom.io.yaml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Intercom, which neither makes nor endorses it.
+`Tests/Fixtures/openapi.yaml` is Intercom's own description, 291 operations, copied unchanged from [intercom/Intercom-OpenAPI](https://github.com/intercom/Intercom-OpenAPI/blob/main/descriptions/2.19/api.intercom.io.yaml) by the [weekly update](.github/workflows/update.yml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Intercom, which neither makes nor endorses it.
 
 The generated code differs from the description where `Tests/Fixtures/NOTICE.md` says. `swift run --traits Generator "Intercom Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.

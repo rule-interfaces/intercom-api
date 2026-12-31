@@ -2616,12 +2616,12 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Left out
 
 - What Intercom's description does not state, among them webhook notifications and the OAuth flow that gives an access token.
-- Another version of the API: the client sends `Intercom-Version: 2.19`, unless the client it is given already sends that header.
+- Another version of the API: the client sends the `Intercom-Version` of its description, unless the client it is given already sends that header.
 - Following pages: a list gives one page, with the cursor or the number of the next.
 - Telling apart event details that look alike: an attribute changed by an admin from one changed by a user, and a custom action that started from one that finished. Each is read as the first of the two.
 
 ## Notice
 
-`Tests/Fixtures/openapi.yaml` is Intercom's own description, 291 operations, copied unchanged from [intercom/Intercom-OpenAPI](https://github.com/intercom/Intercom-OpenAPI/blob/main/descriptions/2.19/api.intercom.io.yaml) by the [weekly update](.github/workflows/update.yml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Intercom, which neither makes nor endorses it.
+`Tests/Fixtures/openapi.yaml` is Intercom's own description, 291 operations, copied unchanged from [intercom/Intercom-OpenAPI](https://github.com/intercom/Intercom-OpenAPI/tree/main/descriptions) by the [weekly update](.github/workflows/update.yml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Intercom, which neither makes nor endorses it.
 
 The generated code differs from the description where `Tests/Fixtures/NOTICE.md` says. `swift run --traits Generator "Intercom Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.

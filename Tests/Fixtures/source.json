@@ -1,7 +1,14 @@
 [
   {
-    "url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.19/api.intercom.io.yaml",
-    "file": "Tests/Fixtures/openapi.yaml"
+    "url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/{version}/api.intercom.io.yaml",
+    "file": "Tests/Fixtures/openapi.yaml",
+    "version": "https://api.github.com/repos/intercom/Intercom-OpenAPI/contents/descriptions",
+    "pick": "[.[] | select(.type == \"dir\") | .name | select(test(\"^[0-9]+([.][0-9]+)+$\"))] | max_by(split(\".\") | map(tonumber))",
+    "taken": "2.19",
+    "writes": [
+      "Sources/Intercom/Intercom.Version.swift",
+      "Tests/Intercom Tests/Intercom Tests.swift"
+    ]
   },
   {
     "url": "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/LICENSE.md",

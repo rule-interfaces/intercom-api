@@ -1,5 +1,4 @@
 public import Intercom_Contracts_1
-public import Intercom_Types
 public import JSON
 
 extension Intercom.Path {

@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Intercom {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ApiTemplateSource: Hashable, Sendable, JSON.Coded {
         public let type: Intercom.ApiTemplateSource.TypeValue
         public var id: String

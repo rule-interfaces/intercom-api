@@ -1,5 +1,6 @@
 {
   "namespace": "Intercom",
+  "description": "Tests/Fixtures/openapi.yaml",
   "omitted": [
     "Intercom-Version"
   ],

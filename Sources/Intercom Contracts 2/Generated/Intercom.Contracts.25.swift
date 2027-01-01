@@ -76,7 +76,7 @@ extension IntercomContracts2.DataConnectors.Versions.Request {
 }
 
 extension IntercomContracts2.DataConnectors.Versions.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var note: String?
 

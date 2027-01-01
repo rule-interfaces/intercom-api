@@ -2,7 +2,6 @@ public import Byte
 public import HTTP
 public import HTTP_Router_Reply
 public import Intercom_Contracts_1
-public import Intercom_Types
 
 extension Intercom.Path.Download {
     public struct ReportingDataStep: Sendable {

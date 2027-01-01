@@ -1,5 +1,4 @@
 public import Intercom_Contracts_1
-public import Intercom_Types
 public import Intercom_Types_1
 public import JSON
 

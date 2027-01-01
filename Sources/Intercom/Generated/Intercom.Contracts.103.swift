@@ -5,7 +5,6 @@ public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import Intercom_Contracts_2
-public import Intercom_Types
 public import Intercom_Types_1
 
 extension Intercom.Path.Ecommerce {

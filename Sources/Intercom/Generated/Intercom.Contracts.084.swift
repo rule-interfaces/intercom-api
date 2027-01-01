@@ -1,6 +1,5 @@
 public import Form
 public import Intercom_Contracts_2
-public import Intercom_Types
 
 extension Intercom.Path.Content {
     public struct Search: Sendable {

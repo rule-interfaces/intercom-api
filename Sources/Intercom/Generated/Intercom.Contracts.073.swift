@@ -1,5 +1,4 @@
 public import Intercom_Contracts_1
-public import Intercom_Types
 
 extension Intercom.Path.Contacts {
     public struct Merge: Sendable {
@@ -13,9 +12,14 @@ extension Intercom.Path.Contacts {
 
 extension Intercom.Path.Contacts.Merge {
     public func create(
-        _ query: IntercomContracts1.Contacts.Merge.Request.CreateQuery,
-        _ request: IntercomContracts1.Contacts.Merge.Request.Create
+        from: String,
+        into: String,
+        includeMergeHistory: Bool? = nil,
+        skipDuplicateValidation: Bool? = nil
     ) async throws(Intercom.Failure) -> IntercomContracts1.Contacts.Merge.Reply.Create {
-        try await self.contract.contacts.merge.create(query, request)
+        try await self.contract.contacts.merge.create(
+            IntercomContracts1.Contacts.Merge.Request.CreateQuery(includeMergeHistory: includeMergeHistory),
+            IntercomContracts1.Contacts.Merge.Request.Create(from: from, into: into, skipDuplicateValidation: skipDuplicateValidation)
+        )
     }
 }

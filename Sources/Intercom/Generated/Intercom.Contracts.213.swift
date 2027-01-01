@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Intercom_Contracts_2
-public import Intercom_Types
 public import Intercom_Types_1
 
 extension Intercom.Path.Call {

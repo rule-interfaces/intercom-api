@@ -1,5 +1,4 @@
 public import Intercom_Contracts_1
-public import Intercom_Types
 
 extension Intercom.Path.Companies {
     public struct List: Sendable {

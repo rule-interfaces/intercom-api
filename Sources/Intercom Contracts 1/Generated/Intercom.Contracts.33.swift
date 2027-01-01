@@ -42,7 +42,7 @@ extension IntercomContracts1.Download.ReportingData {
 }
 
 extension IntercomContracts1.Download.ReportingData.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var contentEncoding: String?
 
         public init(contentEncoding: String? = nil) {

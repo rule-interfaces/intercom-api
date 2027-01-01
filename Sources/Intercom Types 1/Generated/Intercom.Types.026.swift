@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Intercom {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SingleFilterSearchRequest: Hashable, Sendable, JSON.Coded {
         public var field: String
         public var `operator`: String

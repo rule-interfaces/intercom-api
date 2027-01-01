@@ -1,5 +1,4 @@
 public import Intercom_Contracts_2
-public import Intercom_Types
 
 extension Intercom.Path.DataConnector {
     public struct ExecutionResults: Sendable {

@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
 public import Intercom_Contracts_2
-public import Intercom_Types
 
 extension Intercom.Path {
     public struct Conversations: Sendable {

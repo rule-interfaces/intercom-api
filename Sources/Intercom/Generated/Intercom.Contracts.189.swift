@@ -1,6 +1,5 @@
 public import Form
 public import Intercom_Contracts_2
-public import Intercom_Types
 public import Intercom_Types_1
 
 extension Intercom.Path {
@@ -47,10 +46,17 @@ extension Intercom.Path.Conversation {
     }
 
     public func update(
-        _ query: IntercomContracts2.Conversations.Request.UpdateQuery,
-        _ request: IntercomContracts2.Conversations.Request.Update
+        displayAs: String? = nil,
+        read: Bool? = nil,
+        title: String? = nil,
+        customAttributes: [String: IntercomContracts2.Conversations.Request.Update.CustomAttributes]? = nil,
+        companyId: String? = nil
     ) async throws(Intercom.Failure) -> Intercom.Conversation {
-        try await self.contract.conversations.update(conversationId: self.conversationId, query, request)
+        try await self.contract.conversations.update(
+            conversationId: self.conversationId,
+            IntercomContracts2.Conversations.Request.UpdateQuery(displayAs: displayAs),
+            IntercomContracts2.Conversations.Request.Update(read: read, title: title, customAttributes: customAttributes, companyId: companyId)
+        )
     }
 
     public func delete(retainMetrics: Bool? = nil) async throws(Intercom.Failure) -> Intercom.ConversationDeleted {

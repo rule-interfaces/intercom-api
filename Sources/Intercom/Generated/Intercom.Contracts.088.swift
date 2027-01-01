@@ -1,5 +1,5 @@
 public import Intercom_Contracts_2
-public import Intercom_Types
+public import Intercom_Types_1
 
 extension Intercom.Path.Conversations {
     public struct Search: Sendable {
@@ -13,9 +13,15 @@ extension Intercom.Path.Conversations {
 
 extension Intercom.Path.Conversations.Search {
     public func create(
-        _ query: IntercomContracts2.Conversations.Search.Request.CreateQuery,
-        _ request: IntercomContracts2.Conversations.Search.Request.Create
+        query: IntercomContracts2.Conversations.Search.Request.Create.Query,
+        includeMonitors: Bool? = nil,
+        includeScorecards: Bool? = nil,
+        pagination: Intercom.StartingAfterPaging? = nil,
+        sort: IntercomContracts2.Conversations.Search.Request.Create.Sort? = nil
     ) async throws(Intercom.Failure) -> Intercom.ConversationList {
-        try await self.contract.conversations.search.create(query, request)
+        try await self.contract.conversations.search.create(
+            IntercomContracts2.Conversations.Search.Request.CreateQuery(includeMonitors: includeMonitors, includeScorecards: includeScorecards),
+            IntercomContracts2.Conversations.Search.Request.Create(query: query, pagination: pagination, sort: sort)
+        )
     }
 }

@@ -1,5 +1,4 @@
 public import Intercom_Contracts_2
-public import Intercom_Types
 
 extension Intercom.Path.Visitors {
     public struct Convert: Sendable {

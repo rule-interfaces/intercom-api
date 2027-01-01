@@ -42,13 +42,13 @@ extension Intercom.Failure.Refusal: Coding {
             return
         }
         let detail = code != nil || reason != nil ? [Intercom.Failure.Explanation.Detail(code: code, message: reason)] : nil
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Intercom.Failure.Explanation.coder.serialize(Intercom.Failure.Explanation(type: "error.list", requestId: request, errors: detail), into: &text)
+            text = try Intercom.Failure.Explanation.coder.serialize(Intercom.Failure.Explanation(type: "error.list", requestId: request, errors: detail))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 

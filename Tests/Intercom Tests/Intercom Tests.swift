@@ -21,7 +21,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"type":"conversation","id":"123"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"type":"conversation","id":"123"}"#))
             }
             let client = try Intercom.client(at: Intercom.origin(of: region), token: "token", over: network)
             do {
@@ -45,7 +45,7 @@
             #expect(request.headers[.accept].map(\.text) == ["application/json"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"message_type":"comment","type":"admin","admin_id":"3156780","body":"Hello"}"#
             )
         }

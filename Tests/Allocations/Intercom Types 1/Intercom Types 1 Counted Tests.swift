@@ -13,7 +13,7 @@
                 read: { _ throws(JSON.Error) in true },
                 write: { _ throws(JSON.Error) in JSON.null }
             )
-            let bytes = "true".utf8.map(Byte.init(bitPattern:))
+            let bytes = [Byte](utf8: "true")
             Self.record("Intercom.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) {
                     Benchmark.consume(try coder.parse(bytes.span))

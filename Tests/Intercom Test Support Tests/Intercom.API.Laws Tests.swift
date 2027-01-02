@@ -11,7 +11,7 @@ extension `Intercom.API.Laws Tests` {
         let call: Intercom.API.Call = .me(.get(.init()))
         let api = Intercom.API(sending: { request in
             guard request.target.reference == "/me" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"type":"admin","id":"1"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"type":"admin","id":"1"}"#))
         })
 
         #expect(try Intercom.API.router.request(for: call).target.reference == "/me")
